@@ -1,16 +1,26 @@
 import { Elysia } from "elysia";
 import z from "zod";
 
-const app = new Elysia()
-	.get("/", ({ status }) => status(200, { message: "Hello Elysia" }), {
+const app = new Elysia().get(
+	"/",
+	({ status }) => status(200, { message: "Hello Elysia" }),
+	{
 		response: {
 			200: z.object({ message: z.literal("Hello Elysia") }),
 		},
-	})
-	.listen(3000);
-
-type Response = (typeof app)["~Routes"]["get"]["response"];
-
-console.log(
-	`🦊 Elysia is running at ${app.server?.hostname}:${app.server?.port}`,
+	},
 );
+
+export type AppResponse = (typeof app)["~Routes"]["get"]["response"];
+
+const app2 = new Elysia().get(
+	"/",
+	({ status }) => status(201, { message: "Hello Elysia" }),
+	{
+		response: {
+			201: z.object({ message: z.literal("Hello Elysia") }),
+		},
+	},
+);
+
+export type AppTwoResponse = (typeof app2)["~Routes"]["get"]["response"];
