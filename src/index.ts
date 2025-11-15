@@ -3,7 +3,10 @@ import z from "zod";
 
 const app = new Elysia().get(
 	"/",
-	({ status }) => status(200, { message: "Hello Elysia" }),
+	({ status }) => {
+		// typescript is allowing the prop data
+		return status(200, { message: "Hello Elysia", data: { idk: "test" } });
+	},
 	{
 		response: {
 			200: z.object({ message: z.literal("Hello Elysia") }),
