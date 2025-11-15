@@ -4,7 +4,7 @@ import z from "zod";
 const app = new Elysia().get(
 	"/",
 	({ status }) => {
-		// typescript is allowing the prop data
+		// typescript is allowing the data prop
 		return status(200, { message: "Hello Elysia", data: { idk: "test" } });
 	},
 	{
